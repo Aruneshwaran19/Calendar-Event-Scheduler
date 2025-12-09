@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+</head>
+<body>
+  <div class="calendar-app">
+    <header class="calendar-header">
+      <div class="nav-left">
+        <button id="prev-btn">◀</button>
+        <button id="today-btn">Today</button>
+        <button id="next-btn">▶</button>
+        <div id="month-label" class="month-label"></div>
+      </div>
+      <div class="nav-right">
+        <button data-view="month" class="view-btn active">Month</button>
+        <button data-view="week" class="view-btn">Week</button>
+        <button data-view="day" class="view-btn">Day</button>
+        <button id="add-event-btn">+ Add Event</button>
+      </div>
+    </header>
+
+    <div id="views-wrapper">
+      <div id="month-view" class="view"></div>
+      <div id="week-view" class="view hidden"></div>
+      <div id="day-view" class="view hidden"></div>
+    </div>
+  </div>
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="backdrop hidden"></div>
+
+  <!-- Event Modal -->
+  <div id="event-modal" class="modal hidden">
+    <div class="modal-inner">
+      <h3>Add Event</h3>
+      <form id="event-form">
+        <label>
+          Title
+          <input type="text" id="event-title" required />
+        </label>
+        <label>
+          Date
+          <input type="date" id="event-date" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Start
+            <input type="time" id="event-start" required />
+          </label>
+          <label>
+            End
+            <input type="time" id="event-end" required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="cancel-event">Cancel</button>
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
